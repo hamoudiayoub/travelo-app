@@ -13,6 +13,10 @@ COPY src ./src
 
 ENV NODE_ENV=production
 
+# URL publique de l'API, figee dans le bundle React au moment du build
+ARG REACT_APP_API_URL=http://localhost:8080
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
+
 RUN npm run build
 
 

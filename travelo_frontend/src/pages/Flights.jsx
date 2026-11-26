@@ -1,3 +1,4 @@
+import API_URL from "../config";
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
@@ -34,7 +35,7 @@ const Flights = () => {
     const fetchSeatData = async (flightId) => {
       try {
         const response = await fetch(
-          `http://localhost:8080/api/seats/${flightId}`
+          `${API_URL}/api/seats/${flightId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -68,7 +69,7 @@ const Flights = () => {
   const handleReserveButtonClick = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8080/api/reservations/reserve",
+        `${API_URL}/api/reservations/reserve`,
         {
           method: "POST",
           headers: {

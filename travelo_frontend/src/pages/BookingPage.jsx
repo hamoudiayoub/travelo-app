@@ -1,3 +1,4 @@
+import API_URL from "../config";
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import BackgroundImage from "../components/BackgroundImage";
@@ -89,7 +90,7 @@ const BookingPage = () => {
       }).toString();
 
       const response = await fetch(
-        `http://localhost:8080/api/flights/search?${queryParams}`,
+        `${API_URL}/api/flights/search?${queryParams}`,
         {
           method: "GET",
           headers: {

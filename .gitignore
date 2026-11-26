@@ -24,6 +24,8 @@ fix-hosts.ps1
 
 # Manifestes Kubernetes (réservés pour le nouveau repo / Volet 3)
 namespace.yaml
+k8s/
+demo/
 
 # =============================================================================
 # Dépendances et builds applicatifs
@@ -40,3 +42,6 @@ travelo_frontend/.env.test.local
 travelo_frontend/.env.production.local
 .DS_Store
 Thumbs.db
+# Secrets et fichiers de travail locaux
+.env
+ROADMAP_*.md
