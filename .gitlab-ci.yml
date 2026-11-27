@@ -1,0 +1,30 @@
+# Pipeline parent : declenche un pipeline enfant par partie de l'application
+stages:
+  - pipelines
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+backend-pipeline:
+  stage: pipelines
+  trigger:
+    include: travelo_backend/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - changes:
+        - travelo_backend/**/*
+        - .gitlab-ci.yml
+
+frontend-pipeline:
+  stage: pipelines
+  trigger:
+    include: travelo_frontend/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - changes:
+        - travelo_frontend/**/*
+        - .gitlab-ci.yml
