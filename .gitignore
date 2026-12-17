@@ -45,3 +45,5 @@ Thumbs.db
 # Secrets et fichiers de travail locaux
 .env
 ROADMAP_*.md
+ci-commun/
+GUIDE_DEVOIR2_GITOPS.md
