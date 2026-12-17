@@ -71,3 +71,26 @@ frontend-deploy-gitops:
       fi
     - git commit -m "deploy(frontend): ${CI_COMMIT_SHORT_SHA}"
     - git push origin main
+
+
+renovate:
+  stage: deploy
+
+  image:
+    name: renovate/renovate:latest
+
+  variables:
+    RENOVATE_PLATFORM: gitlab
+    RENOVATE_ENDPOINT: https://gitlab.com/api/v4/
+    RENOVATE_CONFIG_FILE: $CI_PROJECT_DIR/renovate-config.js
+    LOG_LEVEL: info
+
+  script:
+    - renovate
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RENOVATE == "true"'
+
+  allow_failure: false
+
