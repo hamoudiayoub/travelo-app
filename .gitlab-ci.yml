@@ -82,7 +82,6 @@ renovate:
   variables:
     RENOVATE_PLATFORM: gitlab
     RENOVATE_ENDPOINT: https://gitlab.com/api/v4/
-    RENOVATE_CONFIG_FILE: $CI_PROJECT_DIR/renovate-config.js
     LOG_LEVEL: info
 
   script:
